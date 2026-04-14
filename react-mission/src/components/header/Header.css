@@ -1,0 +1,19 @@
+.Header{
+    display: grid;
+    grid-template-columns: 1fr;
+    grid-template-rows: 1fr 1fr;
+    height: 100%;
+}
+.Header > #title {
+    grid-row: 1;
+    align-self: end;
+    justify-self: center;
+}
+.Header > #menu {
+    grid-row: 2;
+    align-self: start;
+    justify-self: center;
+}
+.Header .active {
+  color: greenyellow;
+}
