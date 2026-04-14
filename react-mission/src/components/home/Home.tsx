@@ -42,7 +42,7 @@ const [cityWeather, setCityWeather] = useState<CityWeather|null>(null)
                 <div className="CityWeather">
                     <p><strong>City: </strong> {cityName}</p>
                     <p><strong>Country: </strong> {cityWeather?.location.country}</p>
-                    <p><strong>Temperature: </strong> {cityWeather?.current.temp_c}°C / {cityWeather?.current.temp_f}°F</p> 
+                    <p><strong>Temperature: </strong> {cityWeather?.current.temp_c}°C</p> 
                     <p><strong>Condition: </strong> {cityWeather?.condition.text} 
                     <img src={cityWeather?.condition.icon} alt={cityWeather?.condition.text} />
                     </p>
