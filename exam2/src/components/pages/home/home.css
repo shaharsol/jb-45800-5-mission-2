@@ -1,0 +1,28 @@
+.Home {
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+  color: black;
+}
+
+.Home h1 {
+  color: #0f172a;
+  margin-bottom: 24px;
+}
+
+.Home select {
+  width: 320px;
+  max-width: 100%;
+  padding: 12px;
+  border: 1px solid #94a3b8;
+  border-radius: 10px;
+  font-size: 16px;
+  background-color: white;
+  color: black;
+  color-scheme: light;
+}
+
+.Home select option {
+  background: white;
+  color: black;
+}
