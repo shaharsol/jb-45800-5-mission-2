@@ -1,0 +1,66 @@
+.history-main {
+  padding: 2rem;
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.empty-history {
+  text-align: center;
+  padding: 3rem 2rem;
+  color: var(--text-muted);
+  background: var(--bg-surface-alt);
+  border-radius: 12px;
+  border: 1px dashed var(--border-dashed);
+}
+
+.empty-history p {
+  margin: 0.5rem 0;
+  font-size: 1rem;
+}
+
+.table-wrapper {
+  overflow-x: auto;
+  border-radius: 12px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+}
+
+.history-table {
+  width: 100%;
+  border-collapse: collapse;
+  background: var(--bg-surface);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.history-table thead tr {
+  background: linear-gradient(135deg, #1e3a5f 0%, #2563eb 100%);
+}
+
+.history-table thead th {
+  padding: 1rem 1.25rem;
+  color: #fff;
+  font-weight: 600;
+  font-size: 0.9rem;
+  text-align: left;
+  letter-spacing: 0.3px;
+}
+
+.history-table tbody tr {
+  border-bottom: 1px solid var(--table-row-border);
+  transition: background 0.15s;
+}
+
+.history-table tbody tr:last-child {
+  border-bottom: none;
+}
+
+.history-table tbody tr:hover {
+  background: var(--table-row-hover);
+}
+
+.history-table tbody td {
+  padding: 0.875rem 1.25rem;
+  color: var(--text-label);
+  font-size: 0.95rem;
+  text-align: left;
+}
