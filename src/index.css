@@ -1,0 +1,117 @@
+/* =========================
+   RESET
+========================= */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* =========================
+   BASE BODY STYLES
+========================= */
+body {
+  font-family: 'Bahnschrift', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(to right, #74ebd5, #ACB6E5);
+  color: #333;
+  min-height: 100vh;
+}
+
+/* =========================
+   GLOBAL FORM ELEMENTS
+========================= */
+select {
+  width: 100%;
+  padding: 10px;
+  border-radius: 8px;
+  border: 1px solid #ccc;
+  margin-bottom: 20px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+h2 {
+  margin-bottom: 10px;
+}
+
+p {
+  margin: 5px 0;
+  font-size: 18px;
+}
+
+/* Weather icon */
+img {
+  margin-top: 10px;
+  width: 64px;
+  height: 64px;
+}
+
+/* Loading state helper */
+p:has(+ div:empty) {
+  color: #888;
+}
+
+/* =========================
+   ?? TABLET (<= 900px)
+========================= */
+@media (max-width: 900px) {
+  body {
+    font-size: 15px;
+  }
+
+  select {
+    font-size: 15px;
+    padding: 9px;
+  }
+
+  p {
+    font-size: 16px;
+  }
+
+  img {
+    width: 58px;
+    height: 58px;
+  }
+}
+
+/* =========================
+   ?? MOBILE (<= 600px)
+========================= */
+@media (max-width: 600px) {
+  body {
+    font-size: 14px;
+  }
+
+  select {
+    font-size: 14px;
+    padding: 8px;
+  }
+
+  p {
+    font-size: 15px;
+  }
+
+  img {
+    width: 52px;
+    height: 52px;
+  }
+}
+
+/* =========================
+   ?? VERY SMALL (<= 400px)
+========================= */
+@media (max-width: 400px) {
+  select {
+    font-size: 13px;
+    padding: 7px;
+  }
+
+  p {
+    font-size: 14px;
+  }
+
+  img {
+    width: 48px;
+    height: 48px;
+  }
+}

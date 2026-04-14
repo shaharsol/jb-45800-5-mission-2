@@ -1,0 +1,191 @@
+.history-container {
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+}
+
+.history-container h1 {
+    font-size: 28px;
+    margin-bottom: 20px;
+    color: #222;
+    text-align: center;
+}
+
+/* =========================
+   NAV BAR
+========================= */
+.main-nav {
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 15px;
+
+    margin-bottom: 20px;
+}
+
+.main-nav a {
+    text-decoration: none;
+    color: #333;
+
+    padding: 8px 14px;
+    border-radius: 10px;
+
+    background: #f5f5f5;
+    transition: 0.2s ease;
+
+    font-size: 14px;
+}
+
+.main-nav a:hover {
+    background: #e0e0e0;
+}
+
+/* =========================
+   CLEAR BUTTON
+========================= */
+.clear-btn {
+    padding: 10px 16px;
+    margin-bottom: 20px;
+
+    border: none;
+    border-radius: 10px;
+
+    background: #ff4d4d;
+    color: white;
+
+    cursor: pointer;
+    transition: 0.2s ease;
+
+    font-size: 14px;
+}
+
+.clear-btn:hover {
+    background: #e60000;
+}
+
+/* =========================
+   TABLE WRAPPER (🔥 חשוב לרספונסיביות)
+========================= */
+table {
+    width: 100%;
+    max-width: 1000px;
+
+    border-collapse: collapse;
+
+    background: white;
+    border-radius: 16px;
+    overflow: hidden;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.06);
+}
+
+/* =========================
+   HEADER
+========================= */
+thead {
+    background: #f5f5f5;
+}
+
+/* =========================
+   CELLS
+========================= */
+th, td {
+    padding: 12px;
+    text-align: center;
+
+    border-bottom: 1px solid #eee;
+    color: #333;
+
+    font-size: 14px;
+}
+
+tbody td {
+    color: #666;
+}
+
+tbody tr:hover {
+    background: #fafafa;
+}
+
+/* =========================
+   📱 TABLET
+========================= */
+@media (max-width: 900px) {
+
+    .history-container h1 {
+        font-size: 24px;
+    }
+
+    th, td {
+        padding: 10px;
+        font-size: 13px;
+    }
+
+    .main-nav {
+        gap: 10px;
+    }
+
+    .clear-btn {
+        padding: 9px 14px;
+    }
+}
+
+/* =========================
+   📱 MOBILE (TABLE SCROLL FIX)
+========================= */
+@media (max-width: 700px) {
+
+    table {
+        display: block;
+        overflow-x: auto; /* 🔥 קריטי לטבלה */
+        white-space: nowrap;
+    }
+
+    th, td {
+        font-size: 12px;
+        padding: 10px;
+    }
+
+    .main-nav {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .main-nav a {
+        width: 100%;
+        max-width: 260px;
+        text-align: center;
+    }
+}
+
+/* =========================
+   📱 VERY SMALL
+========================= */
+@media (max-width: 400px) {
+
+    .history-container {
+        padding: 12px;
+    }
+
+    .history-container h1 {
+        font-size: 20px;
+    }
+
+    th, td {
+        font-size: 11px;
+        padding: 8px;
+    }
+
+    .clear-btn {
+        width: 100%;
+        max-width: 260px;
+    }
+}

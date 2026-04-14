@@ -1,0 +1,211 @@
+.Body {
+    width: 100%;
+    padding: 20px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    font-family: Arial, sans-serif;
+}
+
+/* =========================
+   HEADER TITLE
+========================= */
+.Body h1 {
+    font-size: 32px;
+    margin-bottom: 20px;
+    color: #222;
+    text-align: center;
+}
+
+/* =========================
+   TOP SELECT AREA
+========================= */
+.up {
+    width: 100%;
+    max-width: 1000px;
+
+    display: flex;
+    flex-direction: column;
+
+    margin-bottom: 20px;
+}
+
+.select-row {
+    width: 100%;
+    max-width: 990px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    margin: 10px auto;
+    gap: 15px;
+}
+
+.select-row h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #333;
+}
+
+.select-row select {
+    flex: 1;
+    max-width: 800px;
+
+    padding: 10px;
+    border-radius: 10px;
+    border: 1px solid #ddd;
+    background: white;
+
+    font-size: 14px;
+    outline: none;
+    cursor: pointer;
+    transition: 0.2s ease;
+}
+
+.select-row select:focus {
+    border-color: #999;
+}
+
+/* =========================
+   LOADING TEXT
+========================= */
+.Body p {
+    font-size: 16px;
+    color: #555;
+}
+
+/* =========================
+   WEATHER CARD
+========================= */
+.down {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+}
+
+.weather-card {
+    background: white;
+    padding: 25px;
+    border-radius: 18px;
+
+    box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+
+    width: 100%;
+    max-width: 450px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+
+    gap: 8px;
+
+    transition: 0.2s ease;
+}
+
+.weather-card:hover {
+    transform: translateY(-3px);
+}
+
+.weather-card h1 {
+    font-size: 26px;
+    margin-bottom: 10px;
+}
+
+.weather-card h2 {
+    font-size: 18px;
+    margin-bottom: 10px;
+    color: #444;
+}
+
+.weather-card p {
+    margin: 4px 0;
+    color: #333;
+}
+
+.weather-card img {
+    width: 90px;
+    height: 90px;
+}
+
+/* =========================
+   📱 TABLET
+========================= */
+@media (max-width: 900px) {
+
+    .Body h1 {
+        font-size: 28px;
+    }
+
+    .weather-card {
+        max-width: 420px;
+    }
+
+    .select-row {
+        gap: 10px;
+    }
+}
+
+/* =========================
+   📱 MOBILE
+========================= */
+@media (max-width: 600px) {
+
+    .Body {
+        padding: 12px;
+    }
+
+    .Body h1 {
+        font-size: 24px;
+    }
+
+    .select-row {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .select-row h3 {
+        font-size: 14px;
+    }
+
+    .select-row select {
+        max-width: 100%;
+        font-size: 13px;
+        padding: 9px;
+    }
+
+    .weather-card {
+        max-width: 95%;
+        padding: 18px;
+    }
+
+    .weather-card h1 {
+        font-size: 22px;
+    }
+
+    .weather-card h2 {
+        font-size: 16px;
+    }
+}
+
+/* =========================
+   📱 VERY SMALL
+========================= */
+@media (max-width: 400px) {
+
+    .Body h1 {
+        font-size: 20px;
+    }
+
+    .weather-card {
+        padding: 14px;
+    }
+
+    .weather-card img {
+        width: 75px;
+        height: 75px;
+    }
+}
