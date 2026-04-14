@@ -1,0 +1,8 @@
+.Layout {
+  min-height: 100vh;
+  background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 100%);
+}
+
+.Layout-content {
+  padding: 20px;
+}

@@ -1,0 +1,20 @@
+.Menu {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 18px;
+  background-color: #0f172a;
+}
+
+.Menu a {
+  color: white;
+  text-decoration: none;
+  font-weight: bold;
+  padding: 8px 14px;
+  border-radius: 8px;
+}
+
+.Menu a.active {
+  background-color: #38bdf8;
+  color: #0f172a;
+}

@@ -1,0 +1,23 @@
+.SearchHistoryTable {
+  margin-top: 25px;
+  overflow-x: auto;
+}
+
+.SearchHistoryTable table {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+}
+
+.SearchHistoryTable th,
+.SearchHistoryTable td {
+  border: 1px solid #cbd5e1;
+  padding: 12px;
+  text-align: center;
+}
+
+.SearchHistoryTable th {
+  background-color: #0ea5e9;
+  color: white;
+}
