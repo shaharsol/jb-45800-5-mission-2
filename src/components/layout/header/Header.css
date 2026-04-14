@@ -1,0 +1,65 @@
+.Header {
+    width: 100%;
+    padding: 14px 24px;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+
+    color: white;
+    font-family: Arial, sans-serif;
+
+}
+
+/* LOGO */
+.logo {
+    font-size: 20px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+/* NAV LINKS */
+.Header a {
+    text-decoration: none;
+    color: white;
+
+    margin: 0 8px;
+    padding: 6px 10px;
+
+    border-radius: 8px;
+
+    transition: 0.2s ease;
+    font-weight: 500;
+}
+
+.Header a:hover {
+    background: rgba(255, 255, 255, 0.2);
+}
+
+/* ACTIVE LINK (NavLink automatically adds .active) */
+.Header a.active {
+    background: rgba(255, 255, 255, 0.35);
+}
+
+/* USER INFO */
+.user-info {
+    font-size: 14px;
+    opacity: 0.9;
+}
+
+/* =========================
+   📱 RESPONSIVE
+========================= */
+@media (max-width: 700px) {
+    .Header {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+
+    .Header a {
+        display: inline-block;
+        margin: 4px;
+    }
+}
