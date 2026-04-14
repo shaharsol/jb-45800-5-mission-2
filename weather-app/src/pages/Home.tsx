@@ -18,6 +18,7 @@ const Home = () => {
 
   const handleSelect = async (city: string) => {
     setLoading(true);
+
     const data = await getWeather(city);
     setWeather(data);
 
@@ -34,14 +35,19 @@ const Home = () => {
 
   const addFavorite = () => {
     const fav = JSON.parse(localStorage.getItem("favorites") || "[]");
-    fav.push(weather.location.name);
-    localStorage.setItem("favorites", JSON.stringify(fav));
+
+    if (!fav.includes(weather.location.name)) {
+      fav.push(weather.location.name);
+      localStorage.setItem("favorites", JSON.stringify(fav));
+    }
   };
 
   return (
     <div className="container">
       <div className="card">
-        <h1>מזג אוויר</h1>
+        <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
+         מערכת מזג אוויר
+        </h2>
 
         <input
           placeholder="חפש עיר..."
@@ -58,6 +64,8 @@ const Home = () => {
           ))}
         </select>
 
+        {!weather && <p>בחר עיר כדי לראות נתונים</p>}
+
         {loading && (
           <>
             <div className="skeleton"></div>
@@ -67,7 +75,7 @@ const Home = () => {
 
         {weather && (
           <div className="weather">
-            <h2>{weather.location.name}</h2>
+            <h3>{weather.location.name}</h3>
             <p>{weather.current.temp_c}°C</p>
             <p>{weather.current.condition.text}</p>
             <img src={"https:" + weather.current.condition.icon} />

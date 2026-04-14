@@ -16,25 +16,18 @@ const History = () => {
   return (
     <div className="container">
       <div className="card">
-        <h1>היסטוריה</h1>
+        <h2>היסטוריה</h2>
+
+        {history.length === 0 && <p>אין נתונים להצגה</p>}
 
         <button onClick={clearHistory}>נקה היסטוריה</button>
 
         <table>
-          <thead>
-            <tr>
-              <th>תאריך</th>
-              <th>עיר</th>
-              <th>מדינה</th>
-            </tr>
-          </thead>
-
           <tbody>
             {history.map((item, i) => (
               <tr key={i}>
-                <td>{item.date}</td>
                 <td>{item.city}</td>
-                <td>{item.country}</td>
+                <td>{item.date}</td>
               </tr>
             ))}
           </tbody>

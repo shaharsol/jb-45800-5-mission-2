@@ -11,7 +11,9 @@ const Favorites = () => {
   return (
     <div className="container">
       <div className="card">
-        <h1>מועדפים</h1>
+        <h2>מועדפים</h2>
+
+        {favorites.length === 0 && <p>אין מועדפים עדיין</p>}
 
         {favorites.map((city, i) => (
           <p key={i}>{city}</p>
