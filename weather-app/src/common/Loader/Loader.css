@@ -1,0 +1,11 @@
+.Loader {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: 20px 0;
+}
+
+.Loader img {
+    width: 80px;
+    height: 80px;
+}
