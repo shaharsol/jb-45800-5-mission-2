@@ -16,7 +16,7 @@ const History = () => {
   return (
     <div className="container">
       <div className="card">
-        <h2>היסטוריה</h2>
+        <h2>היסטוריית חיפושים</h2>
 
         {history.length === 0 && <p>אין נתונים להצגה</p>}
 
@@ -27,6 +27,7 @@ const History = () => {
             {history.map((item, i) => (
               <tr key={i}>
                 <td>{item.city}</td>
+                <td>{item.country}</td>
                 <td>{item.date}</td>
               </tr>
             ))}

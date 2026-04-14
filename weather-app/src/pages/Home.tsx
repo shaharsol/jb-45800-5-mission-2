@@ -6,7 +6,7 @@ const Home = () => {
   const [cities, setCities] = useState<any[]>([]);
   const [search, setSearch] = useState("");
   const [weather, setWeather] = useState<any>(null);
-  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState("");
 
   useEffect(() => {
     getCities().then(setCities);
@@ -17,23 +17,34 @@ const Home = () => {
   );
 
   const handleSelect = async (city: string) => {
-    setLoading(true);
+    try {
+      setError("");
+      const data = await getWeather(city + ",Israel");
 
-    const data = await getWeather(city);
-    setWeather(data);
+      //Checking that the information is correct
+      if (!data || !data.location || !data.current) {
+        throw new Error("API error");
+      }
 
-    const history = JSON.parse(localStorage.getItem("history") || "[]");
-    history.push({
-      city: data.location.name,
-      country: data.location.country,
-      date: new Date().toLocaleString(),
-    });
-    localStorage.setItem("history", JSON.stringify(history));
+      setWeather(data);
 
-    setLoading(false);
+      const history = JSON.parse(localStorage.getItem("history") || "[]");
+      history.push({
+        city: data.location.name,
+        country: data.location.country,
+        date: new Date().toLocaleString(),
+      });
+      localStorage.setItem("history", JSON.stringify(history));
+
+    } catch (err) {
+      setError("שגיאה בטעינת הנתונים");
+      setWeather(null);
+    }
   };
 
   const addFavorite = () => {
+    if (!weather) return;
+
     const fav = JSON.parse(localStorage.getItem("favorites") || "[]");
 
     if (!fav.includes(weather.location.name)) {
@@ -45,9 +56,7 @@ const Home = () => {
   return (
     <div className="container">
       <div className="card">
-        <h2 style={{ textAlign: "center", marginBottom: "10px" }}>
-         מערכת מזג אוויר
-        </h2>
+        <h2 style={{ textAlign: "center" }}>בדיקת מזג אוויר</h2>
 
         <input
           placeholder="חפש עיר..."
@@ -64,21 +73,23 @@ const Home = () => {
           ))}
         </select>
 
-        {!weather && <p>בחר עיר כדי לראות נתונים</p>}
+        {error && <p style={{ color: "red" }}>{error}</p>}
 
-        {loading && (
-          <>
-            <div className="skeleton"></div>
-            <div className="skeleton"></div>
-          </>
-        )}
+        {!weather && !error && <p>בחר עיר כדי לראות נתונים</p>}
 
         {weather && (
           <div className="weather">
-            <h3>{weather.location.name}</h3>
-            <p>{weather.current.temp_c}°C</p>
-            <p>{weather.current.condition.text}</p>
+            <h3>
+              {weather.location.name}, {weather.location.country}
+            </h3>
+
             <img src={"https:" + weather.current.condition.icon} />
+
+            <p>{weather.current.temp_c}°C</p>
+
+            <p>{weather.current.condition.text}</p>
+
+            <p>מהירות רוח: {weather.current.wind_kph} קמ״ש</p>
 
             <button onClick={addFavorite}>הוסף למועדפים</button>
           </div>

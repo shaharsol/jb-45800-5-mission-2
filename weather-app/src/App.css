@@ -30,7 +30,7 @@ body {
 /* INNER CONTAINER */
 .nav-inner {
   width: 100%;
-  max-width: 1000px; /* 🔥 מגביל רוחב */
+  max-width: 1000px; /*width limiter*/
   padding: 12px 20px;
 
   display: flex;
@@ -238,4 +238,23 @@ button:hover {
 
 .card:hover {
   transform: translateY(-3px);
+}
+
+input,
+select {
+  width: 100%;
+  padding: 12px 14px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 14px;
+  
+  box-sizing: border-box; 
+}
+
+input:focus,
+select:focus {
+  outline: none;
+  border-color: #FF8383;
+  box-shadow: 0 0 0 2px #FFCDC9;
 }
